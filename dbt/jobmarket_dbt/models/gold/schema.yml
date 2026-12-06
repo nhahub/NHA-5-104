@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: dim_company
+    columns:
+      - name: company_key
+        tests: [unique, not_null]
+  - name: dim_platform
+    columns:
+      - name: platform_key
+        tests: [unique, not_null]
+  - name: dim_location
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_skill
+    columns:
+      - name: skill_key
+        tests: [unique, not_null]
+
+  - name: fct_job_postings
+    columns:
+      - name: job_key
+        tests: [unique, not_null]
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: location_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: bridge_job_skills
+    columns:
+      - name: job_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_job_postings')
+                field: job_key
+      - name: skill_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_skill')
+                field: skill_key
+
+  - name: bridge_job_platforms
+    columns:
+      - name: job_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_job_postings')
+                field: job_key
+      - name: platform_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_platform')
+                field: platform_key
