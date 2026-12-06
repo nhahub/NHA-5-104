@@ -1,4 +1,4 @@
-# Data Analyst Job Market Pipeline
+# Data Analyst Job Market DBT Pipeline
 
 An end-to-end analytics pipeline built on ~61.7K Google Jobs postings for "data analyst" roles in the US.
 Python cleans and engineers features, the data is loaded into **SQL Server**, **dbt** models it through
