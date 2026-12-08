@@ -1,0 +1,12 @@
+﻿gold,bridge_job_platforms
+gold,bridge_job_skills
+gold,dim_company
+gold,dim_date
+gold,dim_location
+gold,dim_platform
+gold,dim_skill
+gold,fct_job_postings
+raw,job_market
+silver,silver_job_platforms
+silver,silver_job_skills
+silver,silver_jobs

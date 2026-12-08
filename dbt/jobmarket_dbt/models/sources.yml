@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Loaded by scripts/load_raw.py from job_market_cleaned_fe.parquet"
+    tables:
+      - name: job_market
+        description: >
+          One row per scraped row. The same job_id can appear on several days.
+          schedule_list and skills_list are JSON text, e.g. ["SQL","Python"].
+        columns:
+          - name: row_id
+            tests: [unique, not_null]
